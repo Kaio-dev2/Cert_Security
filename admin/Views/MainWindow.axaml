@@ -1,0 +1,930 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:dsk="using:CertAdmin" x:Class="CertAdmin.MainWindow"
+ x:DataType="dsk:Dashboard" Title="{Binding WindowTitle}" Width="1250" Height="760"
+ MinWidth="1010" MinHeight="670" WindowStartupLocation="CenterScreen" FontSize="13"
+ Background="{DynamicResource Surface}" Foreground="{DynamicResource Ink}">
+ <Window.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+     <SolidColorBrush x:Key="Surface">#F6F8FC</SolidColorBrush>
+     <SolidColorBrush x:Key="Card">#FFFFFF</SolidColorBrush>
+     <SolidColorBrush x:Key="Ink">#192741</SolidColorBrush>
+     <SolidColorBrush x:Key="Muted">#607089</SolidColorBrush>
+     <SolidColorBrush x:Key="Line">#E2E8F2</SolidColorBrush>
+     <SolidColorBrush x:Key="Tint">#E9F0FF</SolidColorBrush>
+     <SolidColorBrush x:Key="Blue">#165EBC</SolidColorBrush>
+     <SolidColorBrush x:Key="Rail">#F2F5F9</SolidColorBrush>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+     <SolidColorBrush x:Key="Surface">#101725</SolidColorBrush>
+     <SolidColorBrush x:Key="Card">#182235</SolidColorBrush>
+     <SolidColorBrush x:Key="Ink">#EEF4FF</SolidColorBrush>
+     <SolidColorBrush x:Key="Muted">#ADBED7</SolidColorBrush>
+     <SolidColorBrush x:Key="Line">#2A3851</SolidColorBrush>
+     <SolidColorBrush x:Key="Tint">#213D6A</SolidColorBrush>
+     <SolidColorBrush x:Key="Blue">#90B6FF</SolidColorBrush>
+     <SolidColorBrush x:Key="Rail">#141E30</SolidColorBrush>
+    </ResourceDictionary>
+   </ResourceDictionary.ThemeDictionaries>
+  </ResourceDictionary>
+ </Window.Resources>
+ <Window.Styles>
+  <Style Selector="Border.card">
+   <Setter Property="Background" Value="{DynamicResource Card}"/>
+   <Setter Property="CornerRadius" Value="12"/>
+   <Setter Property="Padding" Value="18"/>
+  </Style>
+  <Style Selector="TextBlock.muted">
+   <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+   <Setter Property="FontSize" Value="12"/>
+  </Style>
+  <Style Selector="TextBlock.title">
+   <Setter Property="FontSize" Value="19"/>
+   <Setter Property="FontWeight" Value="Bold"/>
+  </Style>
+  <Style Selector="Button.primary">
+   <Setter Property="Background" Value="#165EBC"/>
+   <Setter Property="Foreground" Value="White"/>
+   <Setter Property="Padding" Value="12,6"/>
+   <Setter Property="CornerRadius" Value="4"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+   <Setter Property="Background" Value="#1748B9"/>
+   <Setter Property="Foreground" Value="White"/>
+  </Style>
+  <Style Selector="ListBox">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+  <Style Selector="ListBoxItem">
+   <Setter Property="Padding" Value="0"/>
+   <Setter Property="Margin" Value="0"/>
+   <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   <Setter Property="Template">
+    <ControlTemplate>
+     <Border Name="Panel" CornerRadius="0" Background="Transparent">
+      <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch"/>
+     </Border>
+    </ControlTemplate>
+   </Setter>
+  </Style>
+  <Style Selector="ListBoxItem:pointerover /template/ Border#Panel">
+   <Setter Property="Background" Value="{DynamicResource Rail}"/>
+  </Style>
+  <Style Selector="ListBoxItem:selected /template/ Border#Panel">
+   <Setter Property="Background" Value="{DynamicResource Tint}"/>
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem">
+   <Setter Property="Margin" Value="0,1"/>
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem:pointerover /template/ Border#Panel">
+   <Setter Property="Background" Value="{DynamicResource Card}"/>
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem:selected /template/ Border#Panel">
+   <Setter Property="Background" Value="#1B64AA"/>
+   <Setter Property="TextElement.Foreground" Value="White"/>
+  </Style>
+  <Style Selector="Button.flat">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Foreground" Value="{DynamicResource Blue}"/>
+   <Setter Property="CornerRadius" Value="3"/>
+   <Setter Property="Padding" Value="8,5"/>
+  </Style>
+  <Style Selector="Button.active">
+   <Setter Property="BorderBrush" Value="{DynamicResource Blue}"/>
+   <Setter Property="Background" Value="{DynamicResource Tint}"/>
+  </Style>
+  <Style Selector="Button.flat:pointerover /template/ ContentPresenter">
+   <Setter Property="Background" Value="{DynamicResource Tint}"/>
+   <Setter Property="Foreground" Value="{DynamicResource Blue}"/>
+  </Style>
+  <Style Selector="TextBlock.label">
+   <Setter Property="FontSize" Value="11"/>
+   <Setter Property="LetterSpacing" Value="0.85"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+  </Style>
+  <Style Selector="Path.menuIcon">
+   <Setter Property="Stroke" Value="{DynamicResource Muted}"/>
+  </Style>
+  <Style Selector="ListBoxItem:selected Path.menuIcon">
+   <Setter Property="Stroke" Value="White"/>
+  </Style>
+  <Style Selector="Button.tab">
+   <Setter Property="CornerRadius" Value="0"/>
+   <Setter Property="BorderThickness" Value="0,0,0,2"/>
+   <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+   <Setter Property="Padding" Value="10,8"/>
+  </Style>
+  <Style Selector="Button.tab.active">
+   <Setter Property="BorderBrush" Value="{DynamicResource Blue}"/>
+   <Setter Property="Foreground" Value="{DynamicResource Blue}"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector="Button.col">
+   <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="Padding" Value="0,4"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style Selector="Border.row">
+   <Setter Property="Padding" Value="18,14"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="BorderThickness" Value="0,0,0,1"/>
+  </Style>
+  <Style Selector="ListBox.compact Border.row">
+   <Setter Property="Padding" Value="18,9"/>
+  </Style>
+  <Style Selector="Ellipse.state"><Setter Property="Fill" Value="#17AA85"/></Style>
+  <Style Selector="Ellipse.state.warning"><Setter Property="Fill" Value="#EC941A"/></Style>
+  <Style Selector="Ellipse.state.expired"><Setter Property="Fill" Value="#DE4859"/></Style>
+  <Style Selector="Border.rule">
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="BorderThickness" Value="0,0,0,1"/>
+  </Style>
+  <Style Selector="Button"><Setter Property="Cursor" Value="Hand"/></Style>
+  <Style Selector="TextBlock.section">
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="14"/>
+  </Style>
+  <Style Selector="TextBlock.daysCell"><Setter Property="IsVisible" Value="False"/></Style>
+  <Style Selector="ListBox.agenda TextBlock.daysCell"><Setter Property="IsVisible" Value="True"/></Style>
+  <Style Selector="ListBox.agenda TextBlock.typeCell"><Setter Property="IsVisible" Value="False"/></Style>
+  <Style Selector="Button.flat:disabled /template/ ContentPresenter">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem"><Setter Property="Foreground" Value="#E0ECFB"/></Style>
+  <Style Selector="ListBox.nav ListBoxItem:pointerover /template/ Border#Panel"><Setter Property="Background" Value="#375675"/></Style>
+  <Style Selector="ListBox.nav Path.menuIcon"><Setter Property="Stroke" Value="#CBDEFA"/></Style>
+  <Style Selector="Border.metric">
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="BorderThickness" Value="0,0,1,0"/>
+   <Setter Property="Padding" Value="12,8"/>
+  </Style>
+  <Style Selector="Border.group">
+   <Setter Property="Background" Value="{DynamicResource Card}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="13"/>
+   <Setter Property="CornerRadius" Value="4"/>
+  </Style>
+  <Style Selector="Button.drill">
+   <Setter Property="HorizontalAlignment" Value="Stretch"/>
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Padding" Value="9,10"/>
+   <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+   <Setter Property="Background" Value="{DynamicResource Card}"/>
+   <Setter Property="BorderThickness" Value="0,0,0,1"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+  <Style Selector="Button.drill:pointerover /template/ ContentPresenter">
+   <Setter Property="Background" Value="{DynamicResource Tint}"/>
+   <Setter Property="Foreground" Value="{DynamicResource Blue}"/>
+  </Style>
+ </Window.Styles>
+ <Grid Background="{DynamicResource Surface}">
+  <Grid RowDefinitions="46,*,26">
+   <Border Background="#192637" Padding="16,0">
+    <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="18">
+     <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center"><Viewbox Height="25"><Canvas Width="34" Height="36">
+ <Path Fill="#2360EA" Data="M17 0 L33 6 V16 Q33 29 17 36 Q1 29 1 16 V6 Z"/>
+ <Path Fill="#498EFF" Data="M17 0 L33 6 V16 Q33 29 17 36 Z"/>
+ <Path Stroke="White" StrokeThickness="3.3" StrokeLineCap="Round" Data="M9 17 L15 23 L25 12"/>
+</Canvas></Viewbox><TextBlock VerticalAlignment="Center" FontSize="16" Foreground="White" FontWeight="Bold" Text="Cert Admin"/></StackPanel>
+     <Border Grid.Column="1" BorderThickness="1,0,0,0" BorderBrush="#57718A" VerticalAlignment="Center" Padding="16,0,0,0">
+      <TextBlock Foreground="#BFD2E7" FontSize="12" Text="{Binding ConsoleName}"/>
+     </Border>
+     <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Spacing="9">
+      <Ellipse Width="6" Height="6" Fill="#F3B948"/>
+      <TextBlock Foreground="#DDE7F4" FontSize="12" Text="{Binding SourceLabel}"/>
+     </StackPanel>
+     <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center" IsVisible="{Binding SignedIn}" Spacing="9">
+      <Border Width="26" Height="26" Background="#315577" CornerRadius="13">
+       <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" Foreground="White" Text="{Binding Initials}"/>
+      </Border>
+      <TextBlock VerticalAlignment="Center" Foreground="White" Text="{Binding SessionName}" TextTrimming="CharacterEllipsis" MaxWidth="205"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <Border Grid.Row="1" IsVisible="{Binding !SignedIn}" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" Width="426" VerticalAlignment="Center" Padding="26" CornerRadius="6">
+    <StackPanel Spacing="17">
+     <TextBlock Classes="label" Text="ACESSO AO CONSOLE"/>
+     <TextBlock Classes="title" Text="{Binding LoginTitle}"/>
+     <Border Classes="rule" IsVisible="{Binding Demo}" BorderThickness="1" Background="{DynamicResource Tint}" CornerRadius="4" Padding="14">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+       <Viewbox Width="22" Height="22"><Canvas Width="24" Height="24"><Path Stroke="{DynamicResource Blue}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M8 7 A4 4 0 1 1 16 7 A4 4 0 1 1 8 7 M4 21 Q4 14 12 14 Q20 14 20 21"/></Canvas></Viewbox>
+       <StackPanel Grid.Column="1" Spacing="3">
+        <TextBlock FontWeight="SemiBold" Text="{Binding SessionName}" TextTrimming="CharacterEllipsis" MaxWidth="205"/>
+        <TextBlock Classes="muted" Text="Gestão de usuários e certificados"/>
+       </StackPanel>
+       <TextBlock Grid.Column="2" VerticalAlignment="Center" Foreground="{DynamicResource Blue}" Text="Exemplo"/>
+      </Grid>
+     </Border>
+     <TextBlock Classes="muted" TextWrapping="Wrap" LineHeight="19" Text="{Binding LoginHelp}"/>
+     <TextBlock FontSize="13" TextWrapping="Wrap" Text="{Binding LoginStatus}"/>
+     <Button Classes="primary" HorizontalAlignment="Right" Command="{Binding EnterConsole}" IsEnabled="{Binding !Busy}" Content="{Binding LoginButton}"/>
+    </StackPanel>
+   </Border>
+   <Grid Grid.Row="1" IsVisible="{Binding SignedIn}" ColumnDefinitions="170,*,Auto">
+    <Border Background="#22364D" TextElement.Foreground="#E0ECFB" BorderThickness="0,0,1,0" BorderBrush="#3A506A">
+     <Grid RowDefinitions="Auto,*,Auto,Auto">
+      <TextBlock Margin="16,15,0,8" Classes="label" Text="CONSOLE" Foreground="#B6C9DF"/>
+      <ListBox Grid.Row="1" Classes="nav" SelectedIndex="{Binding Navigation, Mode=TwoWay}">
+       <ListBoxItem IsVisible="{Binding Admin}">
+        <StackPanel Orientation="Horizontal" Margin="16,7" Spacing="10">
+         <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Classes="menuIcon" StrokeThickness="1.8" Data="M3 3 H10 V10 H3 Z M14 3 H21 V10 H14 Z M3 14 H10 V21 H3 Z M14 14 H21 V21 H14 Z"/></Canvas></Viewbox>
+         <TextBlock Text="Visão geral"/>
+        </StackPanel>
+       </ListBoxItem>
+       <ListBoxItem><StackPanel Orientation="Horizontal" Margin="16,7" Spacing="10"><Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Classes="menuIcon" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M14 2 H5 V22 H19 V7 Z M14 2 V8 H19 M8 12 H16 M8 16 H13"/></Canvas></Viewbox><TextBlock Text="Certificados"/></StackPanel></ListBoxItem>
+       <ListBoxItem><StackPanel Orientation="Horizontal" Margin="16,7" Spacing="10"><Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Classes="menuIcon" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M3 5 H21 V21 H3 Z M8 2 V8 M16 2 V8 M3 11 H21 M7 15 H10 M14 15 H17"/></Canvas></Viewbox><TextBlock Text="Vencimentos"/></StackPanel></ListBoxItem>
+       <ListBoxItem><StackPanel Orientation="Horizontal" Margin="16,7" Spacing="10"><Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Classes="menuIcon" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M3 12 A9 9 0 1 0 5 6 L3 9 M3 4 V9 H8 M12 7 V12 L16 14"/></Canvas></Viewbox><TextBlock Text="Histórico"/></StackPanel></ListBoxItem>
+       <ListBoxItem><StackPanel Orientation="Horizontal" Margin="16,7" Spacing="10"><Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Classes="menuIcon" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M3 7 H7 M11 7 H21 M3 17 H13 M17 17 H21 M7 7 A2 2 0 1 1 11 7 A2 2 0 1 1 7 7 M13 17 A2 2 0 1 1 17 17 A2 2 0 1 1 13 17"/></Canvas></Viewbox><TextBlock Text="Preferências"/></StackPanel></ListBoxItem>
+       <ListBoxItem IsVisible="{Binding Admin}">
+        <StackPanel Orientation="Horizontal" Margin="16,7" Spacing="10">
+         <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Classes="menuIcon" StrokeThickness="1.8" Data="M3 20 Q3 13 10 13 Q17 13 17 20 M6 7 A4 4 0 1 0 14 7 A4 4 0 1 0 6 7 M17 4 Q23 7 17 10 M18 14 Q22 15 22 20"/></Canvas></Viewbox>
+         <TextBlock Text="Usuários"/>
+        </StackPanel>
+       </ListBoxItem>
+       <ListBoxItem IsVisible="{Binding Admin}">
+        <StackPanel Orientation="Horizontal" Margin="16,7" Spacing="10">
+         <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Classes="menuIcon" StrokeThickness="1.8" Data="M3 11 H21 V21 H3 Z M7 11 V7 A5 5 0 0 1 17 7 V11 M12 15 V18"/></Canvas></Viewbox>
+         <TextBlock Text="Autorizações"/>
+        </StackPanel>
+       </ListBoxItem>
+       <ListBoxItem IsVisible="{Binding Admin}">
+        <StackPanel Orientation="Horizontal" Margin="16,7" Spacing="10">
+         <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Classes="menuIcon" StrokeThickness="1.8" Data="M5 3 H19 V21 H5 Z M8 8 H16 M8 12 H16 M8 16 H13"/></Canvas></Viewbox>
+         <TextBlock Text="Alterações"/>
+        </StackPanel>
+       </ListBoxItem>
+       <ListBoxItem IsVisible="{Binding Admin}">
+        <StackPanel Orientation="Horizontal" Margin="16,7" Spacing="10">
+         <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Classes="menuIcon" StrokeThickness="1.8" Data="M2 4 H22 V18 H2 Z M2 9 H22 M6 14 H12"/></Canvas></Viewbox>
+         <TextBlock Text="Licenças"/>
+        </StackPanel>
+       </ListBoxItem>
+      </ListBox>
+      <Border Grid.Row="2" Classes="rule" BorderThickness="0,1,0,1" Padding="16,10">
+       <StackPanel Spacing="9">
+        <TextBlock Classes="label" Text="CERTIFICADOS" Foreground="#B6C9DF"/>
+        <Grid Width="56" Height="56" Margin="0,6,0,6">
+         <dsk:ValidityRing Distribution="{Binding Distribution}"/>
+         <TextBlock Classes="title" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Total}"/>
+        </Grid>
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8"><Ellipse Width="7" Height="7" Fill="#17AA85"/><TextBlock Grid.Column="1" FontSize="12" Text="Válidos"/><TextBlock Grid.Column="2" FontWeight="SemiBold" Text="{Binding Valid}"/></Grid>
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8"><Ellipse Width="7" Height="7" Fill="#EC941A"/><TextBlock Grid.Column="1" FontSize="12" Text="A vencer"/><TextBlock Grid.Column="2" FontWeight="SemiBold" Text="{Binding Expiring}"/></Grid>
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8"><Ellipse Width="7" Height="7" Fill="#DE4859"/><TextBlock Grid.Column="1" FontSize="12" Text="Vencidos"/><TextBlock Grid.Column="2" FontWeight="SemiBold" Text="{Binding Expired}"/></Grid>
+       </StackPanel>
+      </Border>
+      <Button Grid.Row="3" Classes="flat" Command="{Binding Exit}" Margin="7,8" Foreground="#C8DBF4">
+       <StackPanel Orientation="Horizontal" Spacing="10"><Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Stroke="#C8DBF4" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M11 3 H4 V21 H11 M10 12 H22 M17 7 L22 12 L17 17"/></Canvas></Viewbox><TextBlock Text="Sair da conta"/></StackPanel>
+      </Button>
+     </Grid>
+    </Border>
+    <Grid Grid.Column="1" Background="{DynamicResource Card}" RowDefinitions="Auto,*">
+     <Grid Margin="18,15,16,10" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="7">
+      <StackPanel Orientation="Horizontal" Spacing="18">
+       <TextBlock Classes="title" Text="{Binding Title}" VerticalAlignment="Center"/>
+       <TextBlock Classes="muted" IsVisible="{Binding Home}" Text="{Binding WorkDate}" VerticalAlignment="Center"/>
+      </StackPanel>
+      <Button Classes="primary" Grid.Column="1" Command="{Binding Sync}" IsEnabled="{Binding !Busy}" ToolTip.Tip="Sincronizar lista (F5)" IsVisible="{Binding CanSync}">
+       <StackPanel Orientation="Horizontal" Spacing="7"><Viewbox Width="15" Height="15"><Canvas Width="24" Height="24"><Path Stroke="White" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M3 11 A9 9 0 0 1 19 6 L21 9 M21 4 V9 H16 M21 13 A9 9 0 0 1 5 18 L3 15 M3 20 V15 H8"/></Canvas></Viewbox><TextBlock Text="Sincronizar"/></StackPanel>
+      </Button>
+      <Button Grid.Column="2" IsVisible="{Binding ShowList}" Classes="flat" Classes.active="{Binding Details}" Command="{Binding ToggleDetails}" ToolTip.Tip="Mostrar ou ocultar detalhes" AutomationProperties.Name="Alternar detalhes"><Viewbox Width="17" Height="17"><Canvas Width="24" Height="24"><Path Stroke="{DynamicResource Blue}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M3 4 H21 V20 H3 Z M14 4 V20 M17 8 H19 M17 12 H19"/></Canvas></Viewbox></Button>
+     </Grid>
+     <ScrollViewer Grid.Row="1" IsVisible="{Binding Home}" Background="{DynamicResource Surface}">
+      <StackPanel Margin="18,15,18,16" Spacing="14">
+       <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+        <Button Grid.Column="0" Classes="drill" Command="{Binding InventoryView}" CornerRadius="5" Padding="14,10" BorderThickness="1">
+         <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="3">
+           <TextBlock FontWeight="SemiBold" Text="Certificados"/>
+           <TextBlock FontSize="25" FontWeight="Bold" Text="{Binding Total}"/>
+           <TextBlock Classes="muted" Text="Inventário" FontSize="11"/>
+          </StackPanel>
+          <Viewbox Grid.Column="1" Width="21" Height="21" VerticalAlignment="Top">
+           <Canvas Width="24" Height="24"><Path Stroke="#2479D3" StrokeThickness="1.7" Data="M5 2 H14 L19 7 V22 H5 Z M14 2 V8 H19 M8 12 H16 M8 16 H14"/></Canvas>
+          </Viewbox>
+         </Grid>
+        </Button>
+        <Button Grid.Column="1" Classes="drill" Command="{Binding NearExpiryView}" CornerRadius="5" Padding="14,10" BorderThickness="1">
+         <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="3">
+           <TextBlock FontWeight="SemiBold" Text="A vencer"/>
+           <TextBlock FontSize="25" FontWeight="Bold" Text="{Binding Expiring}"/>
+           <TextBlock Classes="muted" Text="Próximos 30 dias" FontSize="11"/>
+          </StackPanel>
+          <Viewbox Grid.Column="1" Width="21" Height="21" VerticalAlignment="Top">
+           <Canvas Width="24" Height="24"><Path Stroke="#D88810" StrokeThickness="1.7" Data="M3 5 H21 V21 H3 Z M8 2 V8 M16 2 V8 M3 11 H21 M7 15 H12"/></Canvas>
+          </Viewbox>
+         </Grid>
+        </Button>
+        <Button Grid.Column="2" Classes="drill" Command="{Binding GrantView}" CornerRadius="5" Padding="14,10" BorderThickness="1">
+         <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="3">
+           <TextBlock FontWeight="SemiBold" Text="Autorizações"/>
+           <TextBlock FontSize="25" FontWeight="Bold" Text="{Binding ActiveGrants}"/>
+           <TextBlock Classes="muted" Text="Acessos vigentes" FontSize="11"/>
+          </StackPanel>
+          <Viewbox Grid.Column="1" Width="21" Height="21" VerticalAlignment="Top">
+           <Canvas Width="24" Height="24"><Path Stroke="#109E89" StrokeThickness="1.7" Data="M3 11 H21 V21 H3 Z M7 11 V7 A5 5 0 0 1 17 7 V11 M12 15 V18"/></Canvas>
+          </Viewbox>
+         </Grid>
+        </Button>
+        <Button Grid.Column="3" Classes="drill" Command="{Binding UserView}" CornerRadius="5" Padding="14,10" BorderThickness="1">
+         <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="3">
+           <TextBlock FontWeight="SemiBold" Text="Computadores"/>
+           <TextBlock FontSize="25" FontWeight="Bold" Text="{Binding MachineCount}"/>
+           <TextBlock Classes="muted" Text="Vinculados à equipe" FontSize="11"/>
+          </StackPanel>
+          <Viewbox Grid.Column="1" Width="21" Height="21" VerticalAlignment="Top">
+           <Canvas Width="24" Height="24"><Path Stroke="#7367CF" StrokeThickness="1.7" Data="M2 4 H22 V17 H2 Z M12 17 V21 M7 21 H17"/></Canvas>
+          </Viewbox>
+         </Grid>
+        </Button>
+       </Grid>
+       <Grid ColumnDefinitions="1.55*,*" ColumnSpacing="14">
+        <Border Classes="group" Padding="12,8,12,10">
+         <StackPanel Spacing="5">
+          <Grid ColumnDefinitions="*,Auto" Margin="6,0,0,4">
+           <TextBlock VerticalAlignment="Center" Classes="section" Text="Prazos dos certificados"/>
+           <Button Grid.Column="1" Classes="flat" Command="{Binding RenewalsView}" Content="Agenda  →"/>
+          </Grid>
+          <Border Background="{DynamicResource Surface}" Padding="10,7">
+           <Grid ColumnDefinitions="*,99,112">
+            <TextBlock Classes="muted" Text="Titular"/>
+            <TextBlock Grid.Column="1" Classes="muted" Text="Validade"/>
+            <TextBlock Grid.Column="2" Classes="muted" Text="Prazo"/>
+           </Grid>
+          </Border>
+          <TextBlock IsVisible="{Binding Empty}" Classes="muted" Text="Sem certificados."/>
+          <ScrollViewer MaxHeight="180">
+           <ItemsControl ItemsSource="{Binding Deadlines}">
+            <ItemsControl.ItemTemplate>
+             <DataTemplate x:DataType="dsk:Row">
+              <Button Classes="drill" Click="InspectRecord" ToolTip.Tip="Abrir propriedades">
+               <Grid ColumnDefinitions="*,99,112">
+                <TextBlock Text="{Binding Item.Holder}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Grid.Column="1" Text="{Binding Date}"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="7">
+                 <Ellipse Classes="state" Classes.warning="{Binding Warning}" Classes.expired="{Binding Expired}" Width="8" Height="8"/>
+                 <TextBlock Text="{Binding RelativeDays}"/>
+                </StackPanel>
+               </Grid>
+              </Button>
+             </DataTemplate>
+            </ItemsControl.ItemTemplate>
+           </ItemsControl>
+          </ScrollViewer>
+         </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="group">
+         <StackPanel Spacing="7">
+          <TextBlock Classes="section" Text="Revisão do escritório" Margin="5,3,0,7"/>
+          <Button Classes="drill" Command="{Binding ExpiredView}" Padding="6,9">
+           <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+            <Ellipse Width="7" Height="7" Fill="#D95263"/>
+            <TextBlock Grid.Column="1" FontSize="12" Text="Certificados vencidos" TextWrapping="Wrap"/>
+            <TextBlock Grid.Column="2" FontWeight="Bold" Text="{Binding Expired}"/>
+           </Grid>
+          </Button>
+          <Button Classes="drill" Command="{Binding NeedsReview}" Padding="6,9">
+           <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+            <Ellipse Width="7" Height="7" Fill="#DD951C"/>
+            <TextBlock Grid.Column="1" FontSize="12" Text="Instalações a conferir" TextWrapping="Wrap"/>
+            <TextBlock Grid.Column="2" FontWeight="Bold" Text="{Binding PendingCount}"/>
+           </Grid>
+          </Button>
+          <Button Classes="drill" Command="{Binding NearGrantView}" Padding="6,9">
+           <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+            <Ellipse Width="7" Height="7" Fill="#DB9715"/>
+            <TextBlock Grid.Column="1" FontSize="12" Text="Acessos a vencer em 30 dias" TextWrapping="Wrap"/>
+            <TextBlock Grid.Column="2" FontWeight="Bold" Text="{Binding NearGrants}"/>
+           </Grid>
+          </Button>
+          <Button Classes="drill" Command="{Binding LicenseView}" Padding="6,9">
+           <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+            <Ellipse Width="7" Height="7" Fill="#446CC5"/>
+            <TextBlock Grid.Column="1" FontSize="12" Text="Licenças vencidas ou a vencer" TextWrapping="Wrap"/>
+            <TextBlock Grid.Column="2" FontWeight="Bold" Text="{Binding AttentionLicenses}"/>
+           </Grid>
+          </Button>
+          <TextBlock Classes="muted" FontSize="11" Margin="6,0" Text="Horizonte de revisão de 30 dias."/>
+         </StackPanel>
+        </Border>
+       </Grid>
+       <Border Classes="group" Padding="13,10">
+        <StackPanel Spacing="8">
+         <Grid ColumnDefinitions="*,Auto" Margin="4,0">
+          <TextBlock VerticalAlignment="Center" Classes="section" Text="Instalações por computador"/>
+          <Button Grid.Column="1" Classes="flat" Command="{Binding PendingView}" Content="{Binding StationFilterLabel}"/>
+         </Grid>
+         <Border Background="{DynamicResource Surface}" Padding="10,7">
+          <Grid ColumnDefinitions="1.1*,1.1*,1.3*,110,165">
+           <TextBlock Classes="muted" Text="Computador"/>
+           <TextBlock Grid.Column="1" Classes="muted" Text="Funcionário"/>
+           <TextBlock Grid.Column="2" Classes="muted" Text="Titular do certificado"/>
+           <TextBlock Grid.Column="3" Classes="muted" Text="Acesso até"/>
+           <TextBlock Grid.Column="4" Classes="muted" Text="Instalação simulada"/>
+          </Grid>
+         </Border>
+         <TextBlock Classes="muted" Text="Nenhum registro nesta consulta." IsVisible="{Binding NoStations}"/>
+         <ItemsControl ItemsSource="{Binding VisibleStations}">
+          <ItemsControl.ItemTemplate>
+           <DataTemplate x:DataType="dsk:Assignment">
+            <Button Classes="drill" Click="InspectAssignment" ToolTip.Tip="Ver vínculo e confirmação da instalação">
+             <Grid ColumnDefinitions="1.1*,1.1*,1.3*,110,165">
+              <TextBlock Text="{Binding Computer}" Foreground="{DynamicResource Blue}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Grid.Column="1" Text="{Binding User.Name}" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Grid.Column="2" Text="{Binding Certificate.Holder}" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Grid.Column="3" Text="{Binding Until}"/>
+              <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="8">
+               <Ellipse Width="8" Height="8" Classes="state" Classes.warning="{Binding Pending}" Classes.expired="{Binding Review}"/>
+               <TextBlock Text="{Binding Installation}"/>
+              </StackPanel>
+             </Grid>
+            </Button>
+           </DataTemplate>
+          </ItemsControl.ItemTemplate>
+         </ItemsControl>
+         <TextBlock Classes="muted" Margin="6,0" Text="Dados de exemplo. Nenhum computador foi consultado."/>
+        </StackPanel>
+       </Border>
+      </StackPanel>
+     </ScrollViewer>
+     <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" IsVisible="{Binding Management}">
+      <StackPanel>
+      <Border Classes="rule" BorderThickness="0,1,0,1" Background="{DynamicResource Surface}" Margin="0,0,0,10" IsVisible="{Binding Licenses}">
+       <Grid ColumnDefinitions="*,*,*,*">
+        <Border Grid.Column="0" Classes="metric">
+         <StackPanel Spacing="4">
+          <TextBlock Classes="muted" Text="Vagas vigentes"/>
+          <StackPanel Orientation="Horizontal" Spacing="7">
+           <Ellipse Width="7" Height="7" Fill="#3478CE"/>
+           <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding SeatLimit}"/>
+          </StackPanel>
+         </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="metric">
+         <StackPanel Spacing="4">
+          <TextBlock Classes="muted" Text="Ocupadas"/>
+          <StackPanel Orientation="Horizontal" Spacing="7">
+           <Ellipse Width="7" Height="7" Fill="#17AA85"/>
+           <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding ActiveSeats}"/>
+          </StackPanel>
+         </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Classes="metric">
+         <StackPanel Spacing="4">
+          <TextBlock Classes="muted" Text="Livres"/>
+          <StackPanel Orientation="Horizontal" Spacing="7">
+           <Ellipse Width="7" Height="7" Fill="#EC941A"/>
+           <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Vacancies}"/>
+          </StackPanel>
+         </StackPanel>
+        </Border>
+        <Border Grid.Column="3" Classes="metric">
+         <StackPanel Spacing="4">
+          <TextBlock Classes="muted" Text="Vencidas"/>
+          <StackPanel Orientation="Horizontal" Spacing="7">
+           <Ellipse Width="7" Height="7" Fill="#DE4859"/>
+           <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding ExpiredPlans}"/>
+          </StackPanel>
+         </StackPanel>
+        </Border>
+       </Grid>
+      </Border>
+      <Grid Margin="18,3,16,12" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+       <TextBox Watermark="{Binding SearchHint}" Text="{Binding AdminSearch, Mode=TwoWay}" Padding="10,6"/>
+       <Button Grid.Column="1" Classes="primary" IsVisible="{Binding Editable}" IsEnabled="{Binding CanCreate}" Click="Manage" Tag="new" Content="{Binding NewLabel}"/>
+      </Grid>
+       <Border IsVisible="{Binding DueOnly}" Background="{DynamicResource Tint}" Padding="18,4">
+        <Grid ColumnDefinitions="*,Auto">
+         <TextBlock Text="{Binding DueLabel}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+         <Button Classes="flat" Grid.Column="1" Content="Limpar filtro  ×" Command="{Binding ShowAllDeadlines}"/>
+        </Grid>
+       </Border>
+       <WrapPanel Margin="18,0,8,10" IsVisible="{Binding Users}">
+        <ComboBox Width="152" Margin="0,0,6,3" ItemsSource="{Binding Departments}" SelectedItem="{Binding Department, Mode=TwoWay}"/>
+        <ComboBox Width="128" Margin="0,0,6,3" SelectedIndex="{Binding AccountFilter, Mode=TwoWay}">
+         <ComboBoxItem Content="Todas"/>
+         <ComboBoxItem Content="Ativas"/>
+         <ComboBoxItem Content="Bloqueadas"/>
+        </ComboBox>
+        <ComboBox Width="144" Margin="0,0,6,3" SelectedIndex="{Binding AccessFilter, Mode=TwoWay}">
+         <ComboBoxItem Content="Certificados"/>
+         <ComboBoxItem Content="Com acesso"/>
+         <ComboBoxItem Content="Sem acesso"/>
+        </ComboBox>
+        <Button Classes="flat" Command="{Binding ClearDirectory}" Content="Limpar"/>
+       </WrapPanel>
+      </StackPanel>
+      <Border Grid.Row="1" Background="{DynamicResource Tint}" Padding="18,5" IsVisible="{Binding Related}">
+       <Grid ColumnDefinitions="*,Auto">
+        <TextBlock VerticalAlignment="Center" Text="{Binding RelationLabel}" TextTrimming="CharacterEllipsis"/>
+        <Button Grid.Column="1" Classes="flat" Command="{Binding ResetRelation}" Content="Mostrar todos  ×"/>
+       </Grid>
+      </Border>
+      <Border Grid.Row="2" Classes="rule" Padding="18,9" Background="{DynamicResource Surface}">
+       <Grid ColumnDefinitions="1.4*,*,1*,85" ColumnSpacing="12">
+        <TextBlock Classes="muted" Text="{Binding FirstColumn}"/>
+        <TextBlock Grid.Column="1" Classes="muted" Text="{Binding SecondColumn}"/>
+        <TextBlock Grid.Column="2" Classes="muted" Text="{Binding ThirdColumn}"/>
+        <TextBlock Grid.Column="3" Classes="muted" Text="{Binding FourthColumn}"/>
+       </Grid>
+      </Border>
+      <TextBlock Grid.Row="3" IsVisible="{Binding NoLines}" Classes="muted" Margin="18,24" Text="Nenhum registro encontrado."/>
+      <ListBox Grid.Row="3" Classes.compact="{Binding Compact}" ItemsSource="{Binding Lines}" SelectedItem="{Binding SelectedLine, Mode=TwoWay}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+       <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="dsk:AdminLine">
+         <Border Classes="row">
+          <Grid ColumnDefinitions="1.4*,*,1*,85" ColumnSpacing="12">
+           <StackPanel Spacing="3">
+            <TextBlock FontWeight="SemiBold" Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Name}"/>
+            <TextBlock Classes="muted" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Subtitle}"/>
+           </StackPanel>
+           <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Detail}" TextWrapping="Wrap"/>
+           <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="{Binding Extra}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Extra}"/>
+           <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Ellipse Classes="state" Classes.expired="{Binding !Active}" Width="7" Height="7" IsVisible="{Binding HasStatus}"/>
+            <TextBlock Text="{Binding Status}"/>
+           </StackPanel>
+          </Grid>
+         </Border>
+        </DataTemplate>
+       </ListBox.ItemTemplate>
+      </ListBox>
+      <Border Grid.Row="4" Classes="rule" BorderThickness="0,1,0,1" Padding="18,12" Background="{DynamicResource Surface}">
+       <StackPanel Spacing="10">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="15">
+         <TextBlock Classes="muted" TextWrapping="Wrap" Text="{Binding SelectionSummary}"/>
+         <TextBlock Classes="muted" Grid.Column="1" Text="{Binding CountLabel}"/>
+        </Grid>
+        <WrapPanel IsVisible="{Binding Editable}" IsEnabled="{Binding CanManage}">
+         <Button Classes="flat" Tag="edit" Click="Manage" Content="Editar" IsEnabled="{Binding CanEdit}"/>
+         <Button Classes="flat" IsVisible="{Binding Users}" Command="{Binding FromUser}" IsEnabled="{Binding HasLine}" Content="Ver autorizações"/>
+         <Button Classes="flat" IsVisible="{Binding Users}" Command="{Binding PreviewUser}" IsEnabled="{Binding CanPreview}" Content="Simular acesso" ToolTip.Tip="Abre uma sessão de consulta para o usuário selecionado"/>
+         <Button Classes="flat" IsVisible="{Binding Users}" Tag="toggle" Click="Manage" IsEnabled="{Binding HasLine}" Content="{Binding ToggleLabel}"/>
+         <Button Classes="flat" IsVisible="{Binding Users}" Tag="deletePerson" Click="Manage" IsEnabled="{Binding HasLine}" Content="Excluir" Foreground="#DF5262"/>
+         <Button Classes="flat" IsVisible="{Binding Licenses}" IsEnabled="{Binding CanAssign}" Tag="assign" Click="Manage" Content="Atribuir licença"/>
+         <Button Classes="flat" IsVisible="{Binding Licenses}" IsEnabled="{Binding CanRelease}" Tag="release" Click="Manage" Content="Liberar vaga"/>
+         <Button Classes="flat" IsVisible="{Binding Licenses}" IsEnabled="{Binding HasLine}" Tag="removePlan" Click="Manage" Content="Excluir" Foreground="#DF5262"/>
+         <Button Classes="flat" IsVisible="{Binding Grants}" Tag="revoke" Click="Manage" IsEnabled="{Binding CanEdit}" Content="Revogar acesso" Foreground="#DF5262"/>
+        </WrapPanel>
+       </StackPanel>
+      </Border>
+     </Grid>
+     <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" IsVisible="{Binding ShowList}">
+      <StackPanel>
+      <Border Classes="rule" BorderThickness="0,1,0,1" Background="{DynamicResource Surface}" Margin="0,0,0,10" IsVisible="{Binding Overview}">
+       <Grid ColumnDefinitions="*,*,*,*">
+        <Border Grid.Column="0" Classes="metric">
+         <StackPanel Spacing="4">
+          <TextBlock Classes="muted" Text="Total"/>
+          <StackPanel Orientation="Horizontal" Spacing="7">
+           <Ellipse Width="7" Height="7" Fill="#3478CE"/>
+           <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Total}"/>
+          </StackPanel>
+         </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="metric">
+         <StackPanel Spacing="4">
+          <TextBlock Classes="muted" Text="Válidos"/>
+          <StackPanel Orientation="Horizontal" Spacing="7">
+           <Ellipse Width="7" Height="7" Fill="#17AA85"/>
+           <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Valid}"/>
+          </StackPanel>
+         </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Classes="metric">
+         <StackPanel Spacing="4">
+          <TextBlock Classes="muted" Text="A vencer"/>
+          <StackPanel Orientation="Horizontal" Spacing="7">
+           <Ellipse Width="7" Height="7" Fill="#EC941A"/>
+           <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Expiring}"/>
+          </StackPanel>
+         </StackPanel>
+        </Border>
+        <Border Grid.Column="3" Classes="metric">
+         <StackPanel Spacing="4">
+          <TextBlock Classes="muted" Text="Vencidos"/>
+          <StackPanel Orientation="Horizontal" Spacing="7">
+           <Ellipse Width="7" Height="7" Fill="#DE4859"/>
+           <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Expired}"/>
+          </StackPanel>
+         </StackPanel>
+        </Border>
+       </Grid>
+      </Border>
+       <WrapPanel Margin="8,0,0,6" IsVisible="{Binding InventoryActions}" IsEnabled="{Binding CanManage}">
+        <Button Classes="flat" Click="Manage" Tag="certificate" Content="+ Cadastrar"/>
+        <Button Classes="flat" Click="Manage" Tag="editCertificate" Content="Editar" IsEnabled="{Binding HasSelection}"/>
+        <Button Classes="flat" Command="{Binding FromCertificate}" Content="{Binding LinkedLabel}" IsEnabled="{Binding HasSelection}"/>
+        <Button Classes="flat" Click="Manage" Tag="grant" Content="Conceder acesso" IsEnabled="{Binding CanGrantSelected}"/>
+        <Button Classes="flat" Click="Manage" Tag="deleteCertificate" Content="Excluir" Foreground="#DF5262" IsEnabled="{Binding HasSelection}"/>
+       </WrapPanel>
+      <Grid ColumnDefinitions="*,135,Auto" ColumnSpacing="9" Margin="18,3,16,6">
+       <Grid>
+        <TextBox Name="Query" Text="{Binding Search, Mode=TwoWay}" Padding="32,6,8,6" BorderBrush="{DynamicResource Line}" CornerRadius="3" Background="{DynamicResource Surface}" Watermark="Titular, tipo, emissor ou série"/>
+        <Border HorizontalAlignment="Left" IsHitTestVisible="False" Margin="10,0"><Viewbox Width="15" Height="15"><Canvas Width="24" Height="24"><Path Stroke="{DynamicResource Muted}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M3 10 A7 7 0 1 0 17 10 A7 7 0 1 0 3 10 M15 15 L22 22"/></Canvas></Viewbox></Border>
+       </Grid>
+       <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding TypeOptions}" SelectedIndex="{Binding TypeIndex, Mode=TwoWay}" BorderBrush="{DynamicResource Line}"/>
+       <Button Classes="flat" Grid.Column="2" Command="{Binding Clear}" IsEnabled="{Binding Filtered}" VerticalAlignment="Center" Content="Limpar"/>
+      </Grid>
+      </StackPanel>
+      <Border Grid.Row="1" Classes="rule">
+       <StackPanel Orientation="Horizontal" Margin="9,0">
+        <Button Classes="flat tab" Classes.active="{Binding All}" Command="{Binding ShowAll}" Content="Todos"/>
+        <Button Classes="flat tab" Classes.active="{Binding OnlyValid}" Command="{Binding ValidOnly}" Content="Válidos"/>
+        <Button Classes="flat tab" Classes.active="{Binding OnlyWarning}" Command="{Binding WarningOnly}" Content="A vencer"/>
+        <Button Classes="flat tab" Classes.active="{Binding OnlyExpired}" Command="{Binding ExpiredOnly}" Content="Vencidos"/>
+       </StackPanel>
+      </Border>
+      <Border Grid.Row="2" Background="{DynamicResource Surface}" Classes="rule" Padding="18,0">
+       <Grid ColumnDefinitions="*,95,103,88">
+        <Button Grid.Column="0" Classes="flat col" Command="{Binding SortHolder}" Content="{Binding HolderHeading}" ToolTip.Tip="Ordenar por esta coluna"/>
+        <Button Grid.Column="1" Classes="flat col" Command="{Binding SortType}" Content="{Binding TypeHeading}" ToolTip.Tip="Ordenar por esta coluna"/>
+        <Button Grid.Column="2" Classes="flat col" Command="{Binding SortDate}" Content="{Binding DateHeading}" ToolTip.Tip="Ordenar por esta coluna"/>
+        <Button Grid.Column="3" Classes="flat col" Command="{Binding SortStatus}" Content="{Binding StatusHeading}" ToolTip.Tip="Ordenar por esta coluna"/>
+       </Grid>
+      </Border>
+      <ListBox Grid.Row="3" Classes.compact="{Binding Compact}" Classes.agenda="{Binding Certificates}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemsSource="{Binding VisibleRows}" SelectedItem="{Binding Selected, Mode=TwoWay}">
+       <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="dsk:Row">
+         <Border Classes="row">
+          <Grid ColumnDefinitions="*,95,103,88">
+           <Grid ColumnDefinitions="16,*" ColumnSpacing="9">
+            <Grid>
+             <Panel IsVisible="{Binding Personal}"><Viewbox Width="15" Height="15"><Canvas Width="24" Height="24"><Path Stroke="{DynamicResource Blue}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M8 7 A4 4 0 1 1 16 7 A4 4 0 1 1 8 7 M4 21 Q4 14 12 14 Q20 14 20 21"/></Canvas></Viewbox></Panel>
+             <Panel IsVisible="{Binding !Personal}"><Viewbox Width="15" Height="15"><Canvas Width="24" Height="24"><Path Stroke="{DynamicResource Blue}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M2 21 H22 M5 21 V3 H16 V21 M16 10 H20 V21 M9 7 H12 M9 11 H12 M9 15 H12"/></Canvas></Viewbox></Panel>
+            </Grid>
+            <TextBlock Grid.Column="1" Foreground="{DynamicResource Ink}" Margin="0,0,6,0" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Item.Holder}" Text="{Binding Item.Holder}"/>
+           </Grid>
+           <TextBlock Grid.Column="1" Foreground="{DynamicResource Ink}" Classes="typeCell" Text="{Binding Item.Type}"/>
+           <TextBlock Grid.Column="1" Classes="daysCell" Foreground="{DynamicResource Ink}" Text="{Binding RelativeDays}" ToolTip.Tip="{Binding Deadline}"/>
+           <TextBlock Grid.Column="2" Foreground="{DynamicResource Ink}" Text="{Binding Date}"/>
+           <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="7"><Ellipse Classes="state" Width="7" Height="7" Classes.warning="{Binding Warning}" Classes.expired="{Binding Expired}"/><TextBlock Foreground="{DynamicResource Ink}" Text="{Binding Label}"/></StackPanel>
+          </Grid>
+         </Border>
+        </DataTemplate>
+       </ListBox.ItemTemplate>
+      </ListBox>
+      <TextBlock Grid.Row="3" IsVisible="{Binding Empty}" Margin="18,25" Classes="muted" Text="Nenhum certificado disponível para esta consulta."/>
+      <Border Grid.Row="4" Classes="rule" BorderThickness="0,1,0,0" Padding="18,9">
+       <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="muted" Text="{Binding ResultCount}"/>
+        <TextBlock Classes="muted" Grid.Column="1" Text="A vencer em até 30 dias"/>
+       </Grid>
+      </Border>
+      <Border Grid.Row="5" Classes="rule" BorderThickness="0,1,0,0" Background="{DynamicResource Surface}" Padding="18,9,14,15" IsVisible="{Binding ShowRecent}">
+       <StackPanel Spacing="5">
+        <Grid ColumnDefinitions="*,Auto">
+         <TextBlock Classes="section" VerticalAlignment="Center" Text="Atividade recente"/>
+         <Button Grid.Column="1" Classes="flat" FontSize="12" Content="Ver histórico  →" Command="{Binding OpenHistory}"/>
+        </Grid>
+        <ItemsControl ItemsSource="{Binding Latest}">
+         <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="x:String"><TextBlock Classes="muted" Margin="0,4" Text="{Binding}"/></DataTemplate>
+         </ItemsControl.ItemTemplate>
+        </ItemsControl>
+       </StackPanel>
+      </Border>
+     </Grid>
+     <Grid Grid.Row="1" Margin="18,10" IsVisible="{Binding Activity}" RowDefinitions="Auto,*">
+      <Border Classes="rule" Background="{DynamicResource Rail}" Padding="10">
+       <TextBlock Classes="muted" Text="Horário          Evento da sessão atual"/>
+      </Border>
+      <ScrollViewer Grid.Row="1">
+       <ItemsControl ItemsSource="{Binding History}">
+        <ItemsControl.ItemTemplate>
+         <DataTemplate x:DataType="x:String"><Border Classes="rule" Padding="10"><TextBlock Text="{Binding}"/></Border></DataTemplate>
+        </ItemsControl.ItemTemplate>
+       </ItemsControl>
+      </ScrollViewer>
+     </Grid>
+     <ScrollViewer Grid.Row="1" IsVisible="{Binding Settings}">
+      <StackPanel Margin="18,10" MaxWidth="710" HorizontalAlignment="Left" Width="670" Spacing="7">
+       <TextBlock Classes="label" Text="APARÊNCIA E PAINÉIS"/>
+       <Border Classes="rule" Padding="0,10">
+        <Grid ColumnDefinitions="*,Auto">
+         <StackPanel Spacing="4">
+          <TextBlock FontWeight="SemiBold" Text="Tema escuro"/>
+          <TextBlock Classes="muted" Text="Altera o contraste de todo o console."/>
+         </StackPanel>
+         <ToggleSwitch Grid.Column="1" AutomationProperties.Name="Tema escuro" Name="DarkMode" IsChecked="{Binding Dark, Mode=TwoWay}" IsCheckedChanged="ThemeChanged" OnContent="Ativado" OffContent="Desativado"/>
+        </Grid>
+       </Border>
+       <Border Classes="rule" Padding="0,10">
+        <Grid ColumnDefinitions="*,Auto">
+         <StackPanel Spacing="4">
+          <TextBlock FontWeight="SemiBold" Text="Linhas compactas"/>
+          <TextBlock Classes="muted" Text="Reduz o espaçamento entre certificados."/>
+         </StackPanel>
+         <ToggleSwitch Grid.Column="1" AutomationProperties.Name="Linhas compactas" IsChecked="{Binding Compact, Mode=TwoWay}" OnContent="Ativado" OffContent="Desativado"/>
+        </Grid>
+       </Border>
+       <Border Classes="rule" Padding="0,10">
+        <Grid ColumnDefinitions="*,Auto">
+         <StackPanel Spacing="4">
+          <TextBlock FontWeight="SemiBold" Text="Painel de detalhes"/>
+          <TextBlock Classes="muted" Text="Exibe os dados e o prazo do certificado selecionado."/>
+         </StackPanel>
+         <ToggleSwitch Grid.Column="1" AutomationProperties.Name="Painel de detalhes" IsChecked="{Binding Details, Mode=TwoWay}" OnContent="Ativado" OffContent="Desativado"/>
+        </Grid>
+       </Border>
+       <Border Classes="rule" Padding="0,10">
+        <Grid ColumnDefinitions="*,Auto">
+         <StackPanel Spacing="4">
+          <TextBlock FontWeight="SemiBold" Text="Atividade recente"/>
+          <TextBlock Classes="muted" Text="Mostra os três últimos eventos abaixo do inventário."/>
+         </StackPanel>
+         <ToggleSwitch Grid.Column="1" AutomationProperties.Name="Atividade recente" IsChecked="{Binding Recent, Mode=TwoWay}" OnContent="Ativado" OffContent="Desativado"/>
+        </Grid>
+       </Border>
+       <TextBlock Classes="muted" Margin="0,7" Text="As preferências valem até fechar o aplicativo."/>
+       <TextBlock Classes="label" Margin="0,20,0,6" Text="ATALHOS DO INVENTÁRIO"/>
+       <TextBlock Text="Ctrl+F    Buscar certificado"/>
+       <TextBlock Text="F5          Sincronizar"/>
+       <TextBlock Text="Esc        Limpar filtros"/>
+      </StackPanel>
+     </ScrollViewer>
+    </Grid>
+    <Border Grid.Column="2" Width="302" IsVisible="{Binding DirectoryPanel}" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0">
+     <ScrollViewer>
+      <StackPanel Margin="13,18" Spacing="14">
+       <TextBlock Classes="section" Text="{Binding PanelHeading}"/>
+       <TextBlock Classes="muted" IsVisible="{Binding !HasLine}" Text="Selecione um registro."/>
+       <StackPanel IsVisible="{Binding HasLine}" Spacing="12">
+        <Border Classes="group">
+         <StackPanel Spacing="7">
+          <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding SelectedLine.Name}" TextWrapping="Wrap"/>
+          <TextBlock Classes="muted" Text="{Binding SelectedLine.Subtitle}" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding ProfileInfo}" TextWrapping="Wrap"/>
+          <TextBlock Classes="label" IsVisible="{Binding Users}" Text="COMPUTADOR"/>
+          <TextBlock IsVisible="{Binding Users}" Text="{Binding UserComputer}" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" Spacing="7">
+           <Ellipse Classes="state" Classes.expired="{Binding !SelectedLine.Active}" Width="7" Height="7"/>
+           <TextBlock Text="{Binding SelectedLine.Status}"/>
+          </StackPanel>
+         </StackPanel>
+        </Border>
+        <Border Classes="group">
+         <StackPanel Spacing="5">
+          <TextBlock Classes="section" Text="{Binding LinkHeading}"/>
+          <TextBlock Classes="muted" IsVisible="{Binding NoProfileLinks}" Text="Nenhum vínculo ativo"/>
+          <ItemsControl ItemsSource="{Binding ProfileLinks}">
+           <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="dsk:LinkInfo">
+             <Border Classes="rule" Padding="0,7">
+              <StackPanel Spacing="3">
+               <TextBlock Text="{Binding Label}" TextWrapping="Wrap"/>
+               <TextBlock Classes="muted" Text="{Binding Detail}" TextWrapping="Wrap"/>
+              </StackPanel>
+             </Border>
+            </DataTemplate>
+           </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Classes="flat" IsVisible="{Binding Users}" Command="{Binding FromUser}" Content="Gerenciar autorizações  →"/>
+         </StackPanel>
+        </Border>
+        <Border Classes="group">
+         <StackPanel Spacing="7">
+          <TextBlock Classes="section" Text="{Binding SecondaryHeading}"/>
+          <TextBlock Classes="muted" Text="{Binding SecondaryInfo}" TextWrapping="Wrap"/>
+         </StackPanel>
+        </Border>
+       </StackPanel>
+      </StackPanel>
+     </ScrollViewer>
+    </Border>
+    <Border Grid.Column="2" Width="315" IsVisible="{Binding ShowDetails}" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0">
+     <ScrollViewer>
+      <StackPanel Margin="16,15" Spacing="12">
+       <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="section" VerticalAlignment="Center" Text="Propriedades"/>
+        <Button Grid.Column="1" Classes="flat" Command="{Binding ToggleDetails}" ToolTip.Tip="Fechar painel" AutomationProperties.Name="Fechar painel"><Viewbox Width="14" Height="14"><Canvas Width="24" Height="24"><Path Stroke="{DynamicResource Muted}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M5 5 L19 19 M19 5 L5 19"/></Canvas></Viewbox></Button>
+       </Grid>
+       <TextBlock IsVisible="{Binding !HasSelection}" Classes="muted" TextWrapping="Wrap" Text="Selecione um certificado na tabela."/>
+       <StackPanel IsVisible="{Binding HasSelection}" Spacing="15">
+        <Border Classes="rule" Padding="0,0,0,15">
+         <Grid ColumnDefinitions="36,*" ColumnSpacing="10">
+          <Border Background="{DynamicResource Tint}" CornerRadius="4" Height="36"><Viewbox Width="21" Height="21"><Canvas Width="24" Height="24"><Path Stroke="{DynamicResource Blue}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M14 2 H5 V22 H19 V7 Z M14 2 V8 H19 M8 12 H16 M8 16 H13"/></Canvas></Viewbox></Border>
+          <StackPanel Grid.Column="1" Spacing="5">
+           <TextBlock TextWrapping="Wrap" FontSize="15" FontWeight="SemiBold" Text="{Binding Selected.Item.Holder}"/>
+           <StackPanel Orientation="Horizontal" Spacing="6"><Ellipse Classes="state" Width="7" Height="7" Classes.warning="{Binding Selected.Warning}" Classes.expired="{Binding Selected.Expired}"/><TextBlock Classes="muted" Text="{Binding Selected.Label}"/></StackPanel>
+          </StackPanel>
+         </Grid>
+        </Border>
+        <StackPanel Orientation="Horizontal" IsVisible="{Binding Admin}">
+         <Button Classes="flat tab" Classes.active="{Binding SummaryTab}" Command="{Binding SummaryView}" Content="Geral"/>
+         <Button Classes="flat tab" Classes.active="{Binding DeviceTab}" Command="{Binding DeviceView}" Content="Estações"/>
+         <Button Classes="flat tab" Classes.active="{Binding LogTab}" Command="{Binding LogView}" Content="Histórico"/>
+        </StackPanel>
+        <StackPanel IsVisible="{Binding SummaryTab}" Spacing="12">
+         <Border Classes="group">
+          <StackPanel Spacing="11">
+           <TextBlock Classes="label" Text="IDENTIFICAÇÃO"/>
+           <Grid ColumnDefinitions="90,*"><TextBlock Classes="muted" Text="Titular"/><TextBlock Grid.Column="1" Text="{Binding CertLabel}"/></Grid>
+        <Grid ColumnDefinitions="90,*"><TextBlock Classes="muted" Text="Tipo"/><TextBlock Grid.Column="1" FontSize="12" TextWrapping="Wrap" Text="{Binding Selected.Item.Type}"/></Grid>
+        <Grid ColumnDefinitions="90,*"><TextBlock Classes="muted" Text="Emissor"/><TextBlock Grid.Column="1" FontSize="12" TextWrapping="Wrap" Text="{Binding Selected.Item.Issuer}"/></Grid>
+        <Grid ColumnDefinitions="90,*"><TextBlock Classes="muted" Text="Nº de série"/><TextBlock Grid.Column="1" FontSize="12" TextWrapping="Wrap" Text="{Binding Selected.Item.Serial}"/></Grid>
+
+          </StackPanel>
+         </Border>
+        <TextBlock Classes="label" Text="PERÍODO DE VALIDADE"/>
+        <StackPanel Spacing="8">
+         <Grid ColumnDefinitions="90,*"><TextBlock Classes="muted" Text="Duração"/><TextBlock Grid.Column="1" Text="{Binding Period}"/></Grid>
+         <TextBlock FontWeight="SemiBold" Text="{Binding Selected.Deadline}"/>
+         <ProgressBar Height="5" Minimum="0" Maximum="100" Value="{Binding Selected.Elapsed, Mode=OneWay}" Foreground="{DynamicResource Blue}" Background="{DynamicResource Line}"/>
+         <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Classes="muted" Text="{Binding Selected.Issued}"/>
+          <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Selected.Date}"/>
+         </Grid>
+        </StackPanel>
+        <Border Classes="rule" Padding="0,0,0,15">
+         <TextBlock Classes="muted" LineHeight="18" TextWrapping="Wrap" Text="{Binding Selected.Advice}"/>
+        </Border>
+         <Button Classes="drill" Command="{Binding DeviceView}" IsVisible="{Binding Admin}">
+          <StackPanel Spacing="6">
+           <TextBlock FontWeight="SemiBold" Foreground="{DynamicResource Blue}" Text="{Binding LinkedLabel}"/>
+           <TextBlock FontSize="12" TextWrapping="Wrap" Text="{Binding ComputerSummary}"/>
+          </StackPanel>
+         </Button>
+        <Button Classes="flat" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Card}" IsVisible="{Binding CanCopy}" Click="CopyDetails">
+         <StackPanel Orientation="Horizontal" Spacing="7"><Viewbox Width="14" Height="14"><Canvas Width="24" Height="24"><Path Stroke="{DynamicResource Blue}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M9 9 H21 V21 H9 Z M5 15 H3 V3 H15 V5"/></Canvas></Viewbox><TextBlock Text="Copiar propriedades"/></StackPanel>
+        </Button>
+        <TextBlock Name="CopyFeedback" Classes="muted"/>
+        </StackPanel>
+        <StackPanel IsVisible="{Binding DeviceTab}" Spacing="10">
+         <TextBlock Classes="label" Text="ACESSO E INSTALAÇÃO"/>
+         <TextBlock IsVisible="{Binding NoAssignments}" Classes="muted" Text="Nenhum vínculo registrado."/>
+         <ItemsControl ItemsSource="{Binding SelectedAssignments}">
+          <ItemsControl.ItemTemplate>
+           <DataTemplate x:DataType="dsk:Assignment">
+            <Border Classes="group" Margin="0,0,0,10">
+             <StackPanel Spacing="8">
+              <TextBlock FontSize="15" FontWeight="SemiBold" Text="{Binding Computer}" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding User.Name}" TextWrapping="Wrap"/>
+              <TextBlock Classes="muted" Text="{Binding User.Department}" TextWrapping="Wrap"/>
+              <Border Classes="rule"/>
+              <Grid ColumnDefinitions="*,Auto">
+               <TextBlock Classes="muted" Text="Autorização"/>
+               <TextBlock Grid.Column="1" Text="{Binding Status}" FontWeight="SemiBold"/>
+              </Grid>
+              <Grid ColumnDefinitions="*,Auto">
+               <TextBlock Classes="muted" Text="Acesso até"/>
+               <TextBlock Grid.Column="1" Text="{Binding Until}"/>
+              </Grid>
+              <TextBlock Text="{Binding Permission.Reason}" TextWrapping="Wrap"/>
+              <Border Classes="rule"/>
+              <TextBlock Classes="label" Text="INSTALAÇÃO SIMULADA"/>
+              <TextBlock Text="{Binding Installation}" FontWeight="SemiBold"/>
+              <TextBlock Classes="muted" Text="{Binding Seen}"/>
+              <TextBlock Classes="muted" Text="{Binding Action}" TextWrapping="Wrap"/>
+             </StackPanel>
+            </Border>
+           </DataTemplate>
+          </ItemsControl.ItemTemplate>
+         </ItemsControl>
+         <Button Classes="primary" Command="{Binding FromCertificate}" Content="Gerenciar autorizações"/>
+        <Button Classes="flat" IsVisible="{Binding Admin}" IsEnabled="{Binding CanRevokeAll}" Foreground="#DF5262" Click="Manage" Tag="revokeAll" Content="Revogar todos os acessos"/>
+        </StackPanel>
+        <StackPanel IsVisible="{Binding LogTab}" Spacing="12">
+         <TextBlock Classes="label" Text="ALTERAÇÕES DESTE CERTIFICADO"/>
+         <ItemsControl ItemsSource="{Binding RecordEvents}">
+          <ItemsControl.ItemTemplate>
+           <DataTemplate x:DataType="x:String">
+            <Border Classes="group" Margin="0,0,0,9">
+             <TextBlock Text="{Binding}" LineHeight="20" TextWrapping="Wrap" FontSize="12"/>
+            </Border>
+           </DataTemplate>
+          </ItemsControl.ItemTemplate>
+         </ItemsControl>
+        </StackPanel>
+       </StackPanel>
+      </StackPanel>
+     </ScrollViewer>
+    </Border>
+   </Grid>
+   <Border Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Background="{DynamicResource Rail}" Padding="15,0">
+    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="20" VerticalAlignment="Center">
+     <TextBlock Classes="muted" FontSize="11" Text="{Binding SourceLabel}"/>
+     <TextBlock Grid.Column="1" Classes="muted" FontSize="11" Text="{Binding Feedback}"/>
+     <TextBlock Grid.Column="2" Classes="muted" FontSize="11" Text="{Binding Mode}"/>
+    </Grid>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>
