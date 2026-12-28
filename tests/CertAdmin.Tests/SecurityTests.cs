@@ -1,6 +1,7 @@
+using CertSecurity.Core;
 using CertAdmin.Demo;
 using System.Text.Json;
-using CertAdmin.Contracts;
+using CertSecurity.Core.Contracts;
 using CertAdmin;
 using Xunit;
 
@@ -88,7 +89,7 @@ public class SecurityTests
     }
 
     [Fact]
-    public void CatalogContractMatchesReadOnlyEndpoint()
+    public async Task CatalogContractMatchesReadOnlyEndpoint()
     {
         Assert.Equal("https://catalog.example.com:8443/v1/me/certificates",
             CorporateCatalog.Endpoint("https://catalog.example.com:8443").AbsoluteUri);
@@ -96,10 +97,34 @@ public class SecurityTests
             [{"holder":"Empresa de exemplo","type":"e-CNPJ A1","expires":"2028-04-10",
               "issuer":"AC Demo","serial":"FA01","issued":"2027-04-10"}]
             """;
-        var cert = Assert.Single(JsonSerializer.Deserialize<Certificate[]>(payload, JsonSerializerOptions.Web)!);
+        using var content = new StringContent(payload);
+        var cert = Assert.Single(await CorporateCatalog.ReadCatalogAsync(content, default));
         Assert.Equal("Empresa de exemplo", cert.Holder);
         Assert.Equal("FA01", cert.Serial);
         Assert.Equal(new DateOnly(2028, 4, 10), cert.Expires);
         Assert.Equal(new DateOnly(2027, 4, 10), cert.Issued);
+    }
+
+    [Theory]
+    [InlineData("null")]
+    [InlineData("[null]")]
+    [InlineData("[{}]")]
+    [InlineData("""[{"holder":null,"type":"S/MIME","expires":"2028-04-10"}]""")]
+    [InlineData("""[{"holder":"Exemplo","type":"S/MIME","expires":"2028-04-10","issued":"2027-04-10","issuer":"AC"}]""")]
+    [InlineData("""[{"holder":"Exemplo","type":"S/MIME","expires":"2028-04-10","issued":"2028-04-10","issuer":"AC","serial":"AB"}]""")]
+    public async Task InvalidCatalogIsRejectedBeforeFiltering(string payload)
+    {
+        using var content = new StringContent(payload);
+        var error = await Record.ExceptionAsync(() => CorporateCatalog.ReadCatalogAsync(content, default));
+        Assert.True(error is JsonException or InvalidDataException);
+    }
+
+    [Fact]
+    public void DeadlineAndStatusUseTheSameReferenceDay()
+    {
+        var item = Item("Exemplo");
+        var row = new Row(item, item.Expires.AddDays(-1));
+        Assert.Equal(Validity.Expiring, row.Status);
+        Assert.Equal("Vence amanhã", row.Deadline);
     }
 }

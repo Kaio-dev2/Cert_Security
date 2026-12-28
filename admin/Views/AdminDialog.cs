@@ -3,7 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using CertAdmin.Contracts;
+using CertSecurity.Core.Contracts;
 using System.Globalization;
 
 namespace CertAdmin;
