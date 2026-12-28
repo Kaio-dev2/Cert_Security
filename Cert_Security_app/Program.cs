@@ -1,22 +1,39 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+using CertAdmin.Demo;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Styling;
+using Avalonia.Themes.Fluent;
 
-namespace Cert_Security_app
+namespace CertAdmin;
+
+public sealed class App : Application
 {
-    internal static class Program
+    [STAThread]
+    public static void Main(string[] args) =>
+        AppBuilder.Configure<App>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
+
+    public static CertAdmin.Contracts.ICertificateCatalog CreateCatalog(string[] args)
     {
-        /// <summary>
-        /// The main entry point for the application.
-        /// </summary>
-        [STAThread]
-        static void Main()
+#if DEBUG
+        if (args is ["--demo"]) return new DemoCatalog();
+#endif
+        return new CorporateCatalog();
+    }
+
+    public override void Initialize()
+    {
+        Styles.Add(new FluentTheme());
+        RequestedThemeVariant = ThemeVariant.Light;
+    }
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+            var vm = new Dashboard(CreateCatalog(desktop.Args ?? []));
+            desktop.MainWindow = new MainWindow { DataContext = vm };
         }
+        base.OnFrameworkInitializationCompleted();
     }
 }

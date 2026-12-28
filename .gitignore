@@ -482,3 +482,18 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Arquivos locais do Cert Admin
+*.[pP]12
+*.[pP][fF][xX]
+*.[pP][eE][mM]
+*.[kK][eE][yY]
+*.xlsx
+*.xlsm
+*.xls
+*.sqlite*
+*.db
+*.policy.json
+*.local.json
+.env
+.env.*
