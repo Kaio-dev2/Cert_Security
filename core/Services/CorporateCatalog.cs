@@ -1,12 +1,38 @@
 using System.Net;
+using System.Text.Json;
 using System.Net.Http.Json;
 using System.Security.Cryptography.X509Certificates;
-using CertAdmin.Contracts;
+using CertSecurity.Core.Contracts;
 
-namespace CertAdmin;
+namespace CertSecurity.Core;
 
 public sealed class CorporateCatalog : ICertificateCatalog
 {
+    private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
+    {
+        RespectNullableAnnotations = true,
+        RespectRequiredConstructorParameters = true,
+        AllowDuplicateProperties = false,
+        PropertyNameCaseInsensitive = false
+    };
+
+    internal static async Task<Certificate[]> ReadCatalogAsync(HttpContent content, CancellationToken cancellation)
+    {
+        var items = await content.ReadFromJsonAsync<Certificate[]>(Options, cancellation).ConfigureAwait(false)
+            ?? throw new InvalidDataException();
+        foreach (var item in items)
+        {
+            if (item is null || !ValidText(item.Holder) || !ValidText(item.Issuer) ||
+                !ValidText(item.Serial) || !Certificate.Types.Contains(item.Type) ||
+                item.Issued is not { } issued || issued >= item.Expires)
+                throw new InvalidDataException();
+        }
+        return items;
+    }
+
+    private static bool ValidText(string? value) => !string.IsNullOrWhiteSpace(value)
+        && value.Length <= 120 && value != "Não informado" && !value.Any(char.IsControl);
+
     public static Uri Endpoint(string? origin)
     {
         if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps ||
@@ -45,8 +71,7 @@ public sealed class CorporateCatalog : ICertificateCatalog
             };
             using var response = await client.GetAsync(uri, cancellation).ConfigureAwait(false);
             if (response.StatusCode != HttpStatusCode.OK) throw new UnauthorizedAccessException();
-            return await response.Content.ReadFromJsonAsync<Certificate[]>(cancellation).ConfigureAwait(false)
-                ?? throw new InvalidDataException();
+            return await ReadCatalogAsync(response.Content, cancellation).ConfigureAwait(false);
         }
         finally
         {

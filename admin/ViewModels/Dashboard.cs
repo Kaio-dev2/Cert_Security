@@ -1,13 +1,14 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using CertAdmin.Contracts;
+using CertSecurity.Core.Contracts;
 
 namespace CertAdmin;
 
-public record Row(Certificate Item, Validity Status)
+public record Row(Certificate Item, DateOnly Today)
 {
+    public Validity Status => Item.StatusOn(Today);
     public bool Personal => Item.Type is "e-CPF A1" or "Cliente TLS" or "S/MIME";
-    public int Days => Item.Expires.DayNumber - DateOnly.FromDateTime(DateTime.Today).DayNumber;
+    public int Days => Item.Expires.DayNumber - Today.DayNumber;
     public string Issued => Item.Issued?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture) ?? "—";
     public int Lifetime => Item.Issued is { } start ? Item.Expires.DayNumber - start.DayNumber : 0;
     public double Elapsed => Lifetime > 0 ? Math.Clamp(100.0 * (Lifetime - Days) / Lifetime, 0, 100) : 0;
@@ -185,7 +186,7 @@ public sealed partial class Dashboard(ICertificateCatalog catalog, TimeProvider?
             if (!Demo && ExpireIfNeeded()) return;
             checkedAt = clock.GetTimestamp();
             var today = DateOnly.FromDateTime(Demo ? DateTime.Today : clock.GetUtcNow().UtcDateTime);
-            rows = items.Select(c => new Row(c, c.StatusOn(today))).ToArray();
+            rows = items.Select(c => new Row(c, today)).ToArray();
             verified = true;
             Feedback = $"Última atualização às {DateTime.Now:HH:mm:ss}";
             History.Insert(0, $"{DateTime.Now:HH:mm:ss}     Consulta • {Total} certificados");

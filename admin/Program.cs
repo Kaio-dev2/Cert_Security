@@ -1,3 +1,4 @@
+using CertSecurity.Core;
 using CertAdmin.Demo;
 using Avalonia;
 using Avalonia.Controls;
@@ -13,7 +14,7 @@ public sealed class App : Application
     public static void Main(string[] args) =>
         AppBuilder.Configure<App>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
 
-    public static CertAdmin.Contracts.ICertificateCatalog CreateCatalog(string[] args)
+    public static CertSecurity.Core.Contracts.ICertificateCatalog CreateCatalog(string[] args)
     {
 #if DEBUG
         if (args is ["--demo"]) return new DemoCatalog();

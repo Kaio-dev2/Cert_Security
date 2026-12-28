@@ -1,5 +1,5 @@
 using CertAdmin.Demo;
-using CertAdmin.Contracts;
+using CertSecurity.Core.Contracts;
 
 namespace CertAdmin;
 

@@ -1,4 +1,4 @@
-namespace CertAdmin.Contracts;
+namespace CertSecurity.Core.Contracts;
 
 public enum Validity { Valid, Expiring, Expired }
 

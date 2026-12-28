@@ -1,6 +1,6 @@
 using System.Net.Mail;
 
-using CertAdmin.Contracts;
+using CertSecurity.Core.Contracts;
 
 namespace CertAdmin.Demo;
 
